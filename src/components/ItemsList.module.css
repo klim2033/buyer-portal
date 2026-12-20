@@ -1,0 +1,264 @@
+.panel {
+  --inset: 28px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px var(--inset);
+}
+
+.toolbar h2 {
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+  scroll-margin-top: 40px;
+}
+
+.filters {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  background: #f1f4f8;
+  border-radius: 12px;
+}
+
+.filters button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: auto;
+  gap: 7px;
+  min-height: 44px;
+  padding: 4px 14px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.filters span {
+  min-width: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: #e3e8f0;
+  color: #48566c;
+  font-size: 12px;
+  line-height: 20px;
+  font-weight: 650;
+}
+
+.filters button:hover { color: var(--blue); }
+
+.filters button[aria-pressed='true'] {
+  background: #fff;
+  color: var(--blue);
+  box-shadow: 0 1px 3px #1a2c4c1a, 0 0 0 1px #1a2c4c07;
+}
+
+.filters button[aria-pressed='true'] span {
+  color: inherit;
+  background: var(--soft);
+}
+
+.filters button:focus-visible,
+.toolbar h2:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.table th,
+.table td {
+  padding: 20px 10px;
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.table th {
+  color: var(--muted);
+  font-weight: 500;
+  text-align: left;
+}
+
+.table thead th {
+  background: #f6f8fb;
+  padding-block: 12px;
+  font-size: 13px;
+  line-height: 1.35;
+  vertical-align: middle;
+}
+
+.table .number {
+  width: 60px;
+  padding-left: var(--inset);
+}
+
+.table .amount {
+  width: 110px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.table .shipping {
+  width: 224px;
+  padding-inline: 32px var(--inset);
+}
+
+.table .noticeCell {
+  padding-inline: 32px var(--inset);
+}
+
+.names {
+  margin: 0;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 8px 16px;
+  line-height: 1.45;
+}
+
+.names dt {
+  font-size: 13px;
+  color: var(--muted);
+  padding-top: 1px;
+}
+
+.names dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.panel strong { font-weight: 620; }
+
+.sku {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.pending strong {
+  color: #925300;
+  font-size: 14px;
+}
+
+.pending strong::before {
+  content: '';
+  display: inline-block;
+  margin-right: 7px;
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  vertical-align: 0.1em;
+  background: #d78a12;
+}
+
+.pending p,
+.eta {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.cards {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.45;
+  font-size: 15px;
+}
+
+.cards li {
+  padding: 20px var(--inset);
+  border-top: 1px solid var(--line);
+}
+
+.cardHeading {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.cardHeading strong { color: var(--ink); }
+
+.cards .pending,
+.equation {
+  margin-top: 14px;
+}
+
+.equation {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  white-space: nowrap;
+}
+
+.equation [aria-hidden] { color: var(--muted); }
+.equation strong { font-size: 16px; }
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 1100px) {
+  .panel { --inset: 20px; }
+  .table { font-size: 14px; }
+  .table .number { width: 48px; }
+  .table .amount { width: 100px; }
+  .table .shipping { width: 204px; padding-left: 20px; }
+  .names { column-gap: 12px; }
+}
+
+@media (max-width: 720px) {
+  .panel { --inset: 16px; }
+  .toolbar { flex-direction: column; align-items: stretch; padding-block: 20px 16px; }
+  .toolbar h2 { font-size: 20px; }
+  .filters button { padding-inline: 8px; gap: 5px; font-size: 13px; }
+}
+
+@media (max-width: 540px) {
+  .names { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .names dd + dt { margin-top: 8px; }
+  .filters button { padding-inline: 2px; }
+}
+
+@media (max-width: 380px) {
+  .filters { gap: 0; padding: 2px; margin-inline: -4px; }
+  .filters button { gap: 3px; font-size: 12px; }
+  .filters span { min-width: 16px; padding: 0 3px; font-size: 11px; line-height: 17px; }
+  .equation { font-size: 14px; column-gap: 5px; }
+  .equation strong { font-size: 15px; }
+}
