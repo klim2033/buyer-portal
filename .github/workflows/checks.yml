@@ -28,11 +28,19 @@ jobs:
         env:
           WEBKIT: "1"
           CAPTURE: "1"
+      - name: Verify the public Vercel demo on manual runs
+        if: github.event_name == 'workflow_dispatch'
+        run: npm run test:e2e -- --workers=2 --output=live-results
+        env:
+          BASE_URL: https://buyer-portal-853933.vercel.app/
+          WEBKIT: "1"
       - name: Save browser checks
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: browser-checks
-          path: test-results/
+          path: |
+            test-results/
+            live-results/
           retention-days: 3
           if-no-files-found: ignore
