@@ -135,13 +135,15 @@ export function ItemsList({ items, hasInvoice, filter, onFilter }: ItemsListProp
     <section className={styles.panel} aria-labelledby="items-heading">
       <div className={styles.toolbar}>
         <h2 id="items-heading" tabIndex={-1}>Состав заявки</h2>
-        <div className={styles.filters} role="group" aria-label="Фильтр позиций">
-          {filters.map(({ key, label, count }) => count > 0 && (
-            <button type="button" key={key} aria-pressed={filter === key} onClick={() => onFilter(key)}>
-              {label} <span>{count}</span>
-            </button>
-          ))}
-        </div>
+        {matched > 0 && pending > 0 && (
+          <div className={styles.filters} role="group" aria-label="Фильтр позиций">
+            {filters.map(({ key, label, count }) => (
+              <button type="button" key={key} aria-pressed={filter === key} onClick={() => onFilter(key)}>
+                {label} <span>{count}</span>
+              </button>
+            ))}
+          </div>
+        )}
       </div>
       <p className={styles.srOnly} aria-live="polite" aria-atomic="true">
         Показано позиций — {results.length} из {total}

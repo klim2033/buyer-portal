@@ -75,15 +75,25 @@ for (const state of ['received', 'matching', 'preparing', 'partial', 'unknown'])
     await expect(demo(page)).toHaveValue(expected)
     await expect(rows(page)).toHaveCount(10)
     const matched = expected === 'received' ? 0 : expected === 'matching' ? 4 : 9
+    const stage = expected === 'received' ? 'Заявка получена'
+      : expected === 'matching' ? 'Подбор начат' : 'Часть предложения готова'
+    const overview = page.getByRole('region', { name: 'Обработка заявки' })
+    await expect(overview.getByRole('heading', { name: `Подобрано ${matched} из 10 позиций` })).toBeVisible()
+    await expect(overview.getByText(/Сейчас от вас ничего не требуется/)).toBeVisible()
+    await expect(overview.locator('[aria-current="step"]')).toContainText(stage)
     await expect(rows(page).filter({ hasText: /DEMO-\d{3}/ })).toHaveCount(matched)
     await expect(row(page, matched + 1)).not.toContainText(/₽|DEMO-|рабочи[хй] д/)
     const body = page.locator('body')
     if (matched === 0) {
+      await expect(overview.getByText('Стоимость пока неизвестна')).toBeVisible()
       await expect(body).not.toContainText('₽', { useInnerText: true })
     } else {
       await expect(body).toContainText(matched === 4 ? /54\s*734\s*₽/ : fullTotal, { useInnerText: true })
     }
     if (expected === 'partial') {
+      const bill = page.getByLabel('Стоимость и счёт')
+      await expect(bill.getByText(/№\s*10.*тройник DN160\/110 45°.*не включена в счёт/i)).toBeVisible()
+      await expect(bill).toContainText('стоимость заявки может измениться', { useInnerText: true })
       await expect(invoice(page)).toBeVisible()
       await expect(body).toContainText('DEMO-853933', { useInnerText: true })
       await expect(body).toContainText(/Не оплачено/i, { useInnerText: true })

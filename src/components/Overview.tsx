@@ -1,11 +1,15 @@
 import { ArrowDown, Check, Download, FileClock, FileText, Info } from 'lucide-react'
-import { formatMoney, order, summarize } from '../domain/order'
+import { formatMoney, order, summarize, type Item } from '../domain/order'
 import type { Demo, getScenario } from '../domain/scenarios'
 import styles from './Overview.module.css'
 
 type Scenario = ReturnType<typeof getScenario>
 
-const stages = ['Заявка получена', 'Подбираем товары', 'Часть предложения готова', 'Подбор завершён']
+const stages = ['Заявка получена', 'Подбор начат', 'Часть предложения готова', 'Подбор завершён']
+
+function nameInSentence({ clientName }: Item) {
+  return clientName[0].toLocaleLowerCase('ru') + clientName.slice(1)
+}
 
 function Progress({ stage }: { stage: Scenario['stage'] }) {
   return (
@@ -28,7 +32,7 @@ function Progress({ stage }: { stage: Scenario['stage'] }) {
   )
 }
 
-function Invoice({ scenario }: { scenario: Scenario }) {
+function Invoice({ scenario, pendingItem }: { scenario: Scenario, pendingItem?: Item }) {
   const { invoice } = order
   const { matched, totalKopecks } = summarize(scenario.items)
   const ready = scenario.invoiceState === 'ready'
@@ -50,7 +54,8 @@ function Invoice({ scenario }: { scenario: Scenario }) {
         </p> :
         <p className={styles.unknown}>Стоимость пока неизвестна</p>}
       <p className={styles.explain}>
-        {ready ? 'Тройник пока не входит в счёт. Когда подберём его, сумма заявки может измениться.'
+        {ready && pendingItem
+          ? `Позиция №\u00a0${pendingItem.id} — ${nameInSentence(pendingItem)} — пока не включена в счёт. После подбора общая стоимость заявки может измениться.`
           : totalKopecks === null ? 'Покажем стоимость, когда получим первые предложения.'
           : 'Предварительная сумма. Позиции без цены пока не учтены.'}
       </p>
@@ -68,22 +73,21 @@ type Props = { scenario: Scenario, demo: Demo, showPending: () => void }
 
 export function Overview({ scenario, demo, showPending }: Props) {
   const { pending, matched, total } = summarize(scenario.items)
-  const last = pending === 1 && scenario.items.find(item => item.status === 'pending')
+  const last = pending === 1 ? scenario.items.find(item => item.status === 'pending') : undefined
   const description = {
-    received: 'Проверяем состав заявки. Затем начнём подбирать товары у поставщиков.',
+    received: 'Проверяем состав заявки. Затем начнём подбор.',
     matching: 'Уточняем цены и сроки отгрузки. После проверки первых предложений подготовим счёт.',
     preparing: 'Сверяем цены и готовим счёт на подобранные товары. По одной позиции продолжаем поиск.',
-    partial: last ? `Ещё ищем ${last.clientName[0].toLocaleLowerCase('ru') + last.clientName.slice(1)}. Сейчас от вас ничего не требуется.`
-      : 'Продолжаем подбор. Сейчас от вас ничего не требуется.',
+    partial: last ? `Ещё ищем ${nameInSentence(last)}.` : 'Продолжаем подбор.',
   }
   return (
     <section className={styles.overview} aria-label="Обработка заявки">
       <div className={styles.status}>
         <div className={styles.copy} aria-live="polite">
           {demo !== 'partial' && <div className={styles.demoNote}>Демо · предыдущий этап</div>}
-          <h2>{demo === 'received' ? 'Заявка получена' : `Подобрано ${matched} из ${total} позиций`}</h2>
-          <p>{description[demo]}</p>
-          {pending > 0 && (
+          <h2>Подобрано {matched} из {total} позиций</h2>
+          <p>{description[demo]} Сейчас от вас ничего не требуется.</p>
+          {pending > 0 && matched > 0 && (
             <button type="button" onClick={showPending} className={styles.link}>
               {last ? `Показать позицию № ${last.id}` : `Показать позиции в подборе (${pending})`}
               <ArrowDown size={16} aria-hidden />
@@ -92,7 +96,7 @@ export function Overview({ scenario, demo, showPending }: Props) {
         </div>
         <Progress stage={scenario.stage} />
       </div>
-      <Invoice scenario={scenario} />
+      <Invoice scenario={scenario} pendingItem={last} />
     </section>
   )
 }
