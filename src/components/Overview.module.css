@@ -45,7 +45,7 @@
 }
 
 .steps li { position: relative; display: flex; flex-direction: column; gap: 11px; }
-.steps li > span:last-child { max-width: 140px; padding-right: 8px; text-wrap: balance; }
+.steps li > span:last-child { max-width: 200px; padding-right: 12px; text-wrap: balance; }
 .steps li:last-child > span:last-child { padding: 0; }
 .steps li:not(:last-child)::after {
   content: '';
@@ -175,4 +175,8 @@
   .invoiceTitle svg, .note svg { display: none; }
   .note { font-size: 11px; }
   .total strong { font-size: 27px; }
+}
+@media (max-width: 346px) {
+  .invoice, .status { padding-inline: 13px; }
+  .copy h2 { font-size: 19px; }
 }

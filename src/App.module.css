@@ -93,9 +93,18 @@
   .identity { font-size: 15px; gap: 6px; }
   .identity img { width: 28px; height: 28px; }
   .demo { flex-shrink: 0; flex-direction: column; align-items: flex-start; gap: 0; }
-  .demo > span:first-child { display: none; }
-  .control select { font-size: 13px; padding: 0 28px 0 32px; }
-  .control svg:first-child { left: 10px; }
+  .demo { position: relative; }
+  .demo > span:first-child {
+    position: absolute;
+    top: 3px;
+    left: 11px;
+    font-size: 11px;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .control select { min-height: 48px; }
+  .control select { font-size: 13px; padding: 14px 28px 0 10px; }
+  .control svg:first-child { display: none; }
   .control svg:last-child { right: 8px; }
   .title { margin: 22px 0 12px; }
   .title h1 { font-size: clamp(25px, 7.3vw, 30px); }
@@ -112,7 +121,13 @@
 @media (max-width: 389px) {
   .container { width: calc(100% - 24px); }
   .control select { padding-left: 9px; }
-  .control svg:first-child, .organization svg { display: none; }
+  .organization svg { display: none; }
   .identity { font-size: 14px; }
   .payer summary { font-size: 13px; gap: 0 8px; }
+}
+@media (max-width: 345px) {
+  .bar .container { gap: 4px; }
+  .identity { font-size: 13px; gap: 5px; }
+  .identity img { width: 23px; height: 23px; }
+  .control select { font-size: 12px; }
 }
